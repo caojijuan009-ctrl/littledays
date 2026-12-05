@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小日子 Little Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, gentle: a calm lifestyle series, few words and lots of air
+   IDEA one day's sky — the page runs from morning orange through day cream to night violet
+   PICTURE an arc of the sun's path across the sky, the three app icons resting on it
+   COLOUR morning #f58b54 + seal red #d9412e, day cream #fff7ea, night #3d3a84 / lavender #b49ef2
+   TYPE Noto Serif SC for titles, Noto Sans SC for text
+   LAYOUT laptop: title over a full-width sky arc, then three app columns; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17162c);--ink:light-dark(#2b2320,#f3ece4);--soft:light-dark(#6f625b,#bdb3c9);--line:light-dark(#eadfce,#2f2c4d);--card:light-dark(#ffffff,#211f3c);--morn:#f58b54;--red:#d9412e;--night:#3d3a84;--lav:#b49ef2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto}
+.brand small{font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:13px;color:var(--soft);margin-left:6px}
+.nav a.l{text-decoration:none;font-size:15px;color:var(--soft);padding:6px 0}
+.nav a.l:hover,.nav a.l:focus-visible{color:var(--ink)}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top">小日子<small>Little Days</small></a>
+  <a class="l" href="#apps">三个 App</a>
+  <a class="l" href="#life">生活</a>
+  <a class="l" href="#privacy">隐私政策</a>
+  <a class="l" href="#support">联系我们</a>
+</div></nav>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#fde3c8 0%,#fff3e3 38%,#efe4fb 72%,#cbbcf3 100%);color:#2b2320;overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(180deg,#5a3a3a 0%,#3b2f4a 45%,#2c2a5c 75%,#1f1d45 100%);color:#f6eee6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(180deg,#5a3a3a 0%,#3b2f4a 45%,#2c2a5c 75%,#1f1d45 100%);color:#f6eee6}}
+.hero .wrap{position:relative;padding:clamp(36px,6vw,80px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:700}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:34em;margin:14px 0 0;opacity:.85}
+.sky{position:relative;height:clamp(240px,34vw,400px);margin-top:12px}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.stop img{width:clamp(64px,9vw,108px);height:auto;border-radius:24%;box-shadow:0 10px 24px rgba(40,30,60,.18)}
+.stop span{font-size:14px;white-space:nowrap;background:color-mix(in srgb,#fff 70%,transparent);color:#2b2320;padding:2px 10px;border-radius:99px}
+.stop:hover img,.stop:focus-visible img{transform:translateY(-4px)}
+.stop img{transition:transform .25s}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>小日子，把一天过得温柔一点</h1>
+    <p class="lead">早上抽一个好字，白天记一段心情，睡前听一首好诗。一组小小的 App，陪你慢慢学会自洽地生活。</p>
+    <div class="sky">
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M40 360 Q500 -60 960 360" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <a class="stop" href="#app-good-word" style="left:16%;top:62%"><img src="img/good-word.png" alt="一字好签图标"><span>早 · 一字好签</span></a>
+      <a class="stop" href="#app-moodtrack" style="left:50%;top:30%"><img src="img/moodtrack.png" alt="情绪手记图标"><span>昼 · 情绪手记</span></a>
+      <a class="stop" href="#app-sweet-dreams" style="left:84%;top:62%"><img src="img/sweet-dreams.png" alt="一枕好梦图标"><span>夜 · 一枕好梦</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.app{padding:clamp(28px,4vw,48px) clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:12px}
+.app.m{background:#f58b54;color:#2a160c}
+.app.d{background:#fff3e2;color:#2b2320}
+.app.n{background:#3d3a84;color:#f3eefc}
+.app .when{font-size:15px;opacity:.75}
+.app h3{font-size:clamp(26px,3vw,34px)}
+.app h3 small{display:block;font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:14px;opacity:.7;margin-top:6px}
+.app img{width:84px;height:84px;border-radius:24%}
+.app p{margin:0}
+.app ul{margin:0;padding-left:1.1em}
+.app li{margin:2px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;text-decoration:none;font-weight:500;margin-top:auto;align-self:flex-start}
+.app.m .btn{background:#2a160c;color:#fff4e8}
+.app.d .btn{background:#2b2320;color:#fff7ea}
+.app.n .btn{background:transparent;color:#f3eefc;border:1px solid color-mix(in srgb,#f3eefc 50%,transparent)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}
+.sec-h p{margin:0;color:var(--soft);max-width:30em}
+@media(max-width:820px){.apps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="apps">
+  <div class="band" style="padding-bottom:0"><div class="wrap sec-h">
+    <h2>一天三个小时刻</h2>
+    <p>每个 App 只做一件小事，做得慢一点、轻一点。它们之间可以互相跳转。</p>
+  </div></div>
+  <div class="apps">
+    <article class="app m" id="app-good-word">
+      <img src="img/good-word.png" alt="">
+      <div class="when">早上</div>
+      <h3>一字好签<small>Daily Good Word</small></h3>
+      <p>每天清晨抽一个好字，配一段释义和一句古诗文，给新的一天定一个温柔的基调。</p>
+      <ul><li>篆体好字与出处</li><li>简体、繁体、英文三种语言</li></ul>
+      <a class="btn" href="https://apps.apple.com/app/id6809681628">在 App Store 查看</a>
+    </article>
+    <article class="app d" id="app-moodtrack">
+      <img src="img/moodtrack.png" alt="">
+      <div class="when">白天</div>
+      <h3>情绪手记<small>MoodTrack</small></h3>
+      <p>随手记下一段心情。不评判、不催促，只是把今天的感受安放好，慢慢看见自己的节奏。</p>
+      <ul><li>几秒钟记录一次心情</li><li>回看自己的情绪变化</li></ul>
+      <a class="btn" href="https://apps.apple.com/app/id6809385765">在 App Store 查看</a>
+    </article>
+    <article class="app n" id="app-sweet-dreams">
+      <img src="img/sweet-dreams.png" alt="">
+      <div class="when">睡前</div>
+      <h3>一枕好梦<small>Sweet Dreams</small></h3>
+      <p>枕一首诗，把今天轻轻放下。五十首关于月亮、夜晚与安睡的短诗，伴着轻柔的环境声慢慢读给你听。</p>
+      <ul><li>温柔女声与沉稳男声</li><li>定时结束，声音渐渐变轻</li><li>不注册、不联网、不收集数据</li></ul>
+      <span class="btn" aria-disabled="true">即将上线</span>
+    </article>
+  </div>
+</section>
+
+<style>
+.life{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.life h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.life p{color:var(--soft);margin:0 0 12px;max-width:34em}
+.things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.thing{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.thing svg{width:44px;height:44px;display:block;margin-bottom:10px}
+.thing b{display:block;font-family:"Noto Serif SC",serif;font-size:18px}
+.thing span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.life{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.things{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="life"><div class="wrap life">
+  <div>
+    <h2>自洽，是一种可以练习的生活</h2>
+    <p>小日子想说的很简单：不必追赶，也不必和谁比较。早上给自己一个好字，白天允许情绪来去，夜里安安静静地睡着。</p>
+    <p>除了这三个 App，我们也在整理日常里那些让人慢下来的事：一杯茶或咖啡，一炉香，一次让身体出汗的运动。这些内容正在路上。</p>
+  </div>
+  <div class="things">
+    <div class="thing">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 18h24v8a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 26z" fill="#f58b54"/><path d="M32 21h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#f58b54" stroke-width="3"/><path d="M15 7c-2 3 2 5 0 8M22 6c-2 3 2 5 0 8" fill="none" stroke="#b49ef2" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <b>茶与咖啡</b><span>一天里最安静的一杯</span>
+    </div>
+    <div class="thing">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 34h24l-3 6H13z" fill="#d9412e"/><path d="M22 33V20" stroke="#6f625b" stroke-width="2.4"/><path d="M22 18c-4-4 4-6 0-10M22 18c5-3 0-7 4-11" fill="none" stroke="#b49ef2" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <b>焚香</b><span>尤其是一缕沉香</span>
+    </div>
+    <div class="thing">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="12" cy="30" r="7" fill="none" stroke="#3d3a84" stroke-width="3"/><circle cx="32" cy="30" r="7" fill="none" stroke="#3d3a84" stroke-width="3"/><path d="M12 30l7-11h8l5 11M19 19l5 11" fill="none" stroke="#f58b54" stroke-width="3" stroke-linejoin="round"/></svg>
+      <b>运动</b><span>健身、游泳、骑行</span>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.priv{background:color-mix(in srgb,var(--lav) 14%,var(--bg))}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.pcard b{font-family:"Noto Serif SC",serif;font-size:19px}
+.pcard span{font-size:14px;color:var(--soft)}
+.pcard a{font-weight:500;margin-top:6px;overflow-wrap:anywhere}
+.policy{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,44px);max-width:860px}
+.policy h3{font-size:26px;margin-bottom:4px}
+.policy h4{font-size:17px;margin:22px 0 6px}
+.policy p,.policy li{color:var(--ink);margin:0 0 8px}
+.policy .meta{color:var(--soft);font-size:14px;margin-bottom:18px}
+.policy details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.policy summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){.plist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band priv" id="privacy"><div class="wrap">
+  <div class="sec-h">
+    <h2>隐私政策</h2>
+    <p>每个 App 的隐私政策各自独立。一枕好梦的政策全文在下方。</p>
+  </div>
+  <div class="plist">
+    <div class="pcard"><b>一字好签</b><span>由一字好签服务器提供</span><a href="https://daily-good-word-production.onrender.com/privacy">查看隐私政策</a></div>
+    <div class="pcard"><b>情绪手记</b><span>由情绪手记服务器提供</span><a href="https://moodtrack-0kn3.onrender.com/privacy.html">查看隐私政策</a></div>
+    <div class="pcard"><b>一枕好梦</b><span>不收集任何个人数据</span><a href="#privacy-sweet-dreams">阅读全文</a></div>
+  </div>
+
+  <article class="policy" id="privacy-sweet-dreams">
+    <h3>一枕好梦 隐私政策</h3>
+    <div class="meta">生效日期：2026 年 12 月 5 日 · 适用于 iOS 版「一枕好梦」</div>
+    <p>「一枕好梦」是一款睡前听诗、数羊的助眠 App。我们相信睡前的时间应当安静、私密，因此这款 App 在设计上就尽量不接触你的任何个人信息。</p>
+    <h4>我们不收集的信息</h4>
+    <ul>
+      <li>不需要注册或登录，没有账号体系。</li>
+      <li>不收集姓名、手机号、邮箱、位置、通讯录、照片或设备标识符。</li>
+      <li>不接入任何广告、统计分析或第三方追踪工具。</li>
+      <li>不使用麦克风，不录音。</li>
+    </ul>
+    <h4>保存在你手机上的信息</h4>
+    <p>你在 App 里的设置，例如朗读模式、声音选择、音量、定时时长，只保存在你自己的设备上，用于下次打开时恢复你的偏好。这些信息不会上传到任何服务器。删除 App 后，这些设置会一并删除。</p>
+    <h4>朗读与网络</h4>
+    <p>诗词朗读使用 App 内置的音频，或 iPhone 系统自带的语音朗读功能，在你的设备上完成。App 播放内容时不需要联网。</p>
+    <p>当你点击 App 里「小日子」系列其他 App 的卡片时，会跳转到苹果的 App Store。此后发生的数据处理适用苹果公司的隐私政策。</p>
+    <h4>儿童</h4>
+    <p>本 App 不收集任何人的个人信息，包括儿童。</p>
+    <h4>政策更新</h4>
+    <p>如果今后功能变化需要处理数据，我们会先更新本页面并修改生效日期，在 App 更新说明中提示。</p>
+    <h4>联系我们</h4>
+    <p>对本政策有任何疑问，请发邮件至 594271450@qq.com。</p>
+    <details>
+      <summary>English summary</summary>
+      <p>Sweet Dreams (一枕好梦) does not collect, store or share any personal data. There is no account, no advertising, no analytics and no tracking, and the microphone is never used. Your preferences, such as mode, voice, volume and timer, are kept only on your device and are removed when you delete the app. Poems are played from audio bundled in the app or read by the iPhone's built-in speech on your device. Tapping a card for another Little Days app opens the App Store, where Apple's privacy policy applies. Questions: 594271450@qq.com. Effective 5 December 2026.</p>
+    </details>
+  </article>
+</div></section>
+
+<style>
+.sup{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.mail{background:var(--night);color:#f3eefc;border-radius:22px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:10px;align-self:start}
+.mail h2{font-size:clamp(28px,3.4vw,38px)}
+.mail p{margin:0;opacity:.85}
+.addr{font-size:20px;font-weight:500;overflow-wrap:anywhere}
+.copy{min-height:44px;border-radius:99px;border:1px solid rgba(243,238,252,.5);background:transparent;color:inherit;font:inherit;padding:0 18px;cursor:pointer;align-self:flex-start}
+.copy:focus-visible{outline:2px solid #f58b54;outline-offset:2px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500}
+.faq p{margin:0 0 14px;color:var(--soft)}
+.faq h3{font-size:24px;margin-bottom:8px}
+@media(max-width:820px){.sup{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="support"><div class="wrap sup">
+  <div class="mail">
+    <h2>联系我们</h2>
+    <p>使用中遇到问题、有想法或建议，都欢迎来信。我们通常会在三个工作日内回复。</p>
+    <div class="addr" id="addr">594271450@qq.com</div>
+    <button class="copy" id="copyBtn" type="button">复制邮箱</button>
+  </div>
+  <div class="faq">
+    <h3>常见问题</h3>
+    <details><summary>一枕好梦的朗读声音听起来很机械？</summary><p>请到 iPhone「设置 → 辅助功能 → 朗读内容 → 声音 → 中文」，下载「莉莉（高级）」或「婷婷（增强）」。App 会自动使用音质最好的声音。</p></details>
+    <details><summary>锁屏后还能继续听吗？</summary><p>可以。一枕好梦支持后台播放，锁屏界面会显示播放控件。定时结束时，声音会慢慢变轻后停止。</p></details>
+    <details><summary>三个 App 需要一起下载吗？</summary><p>不需要。每个 App 都可以单独使用，在 App 底部的「小日子」卡片里可以找到其他几个。</p></details>
+    <details><summary>如何删除我的数据？</summary><p>一枕好梦不保存任何个人数据，删除 App 即可清除设置。一字好签和情绪手记的数据处理方式，请见各自的隐私政策，或来信联系我们。</p></details>
+  </div>
+</div></section>
+
+<style>
+.foot{background:#1f1d45;color:#cfc6e6;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.foot a{color:#f3eefc;text-decoration:none}
+</style>
+<footer class="band foot" style="padding-block:28px"><div class="wrap">
+  <span>小日子 Little Days · 一字好签 · 情绪手记 · 一枕好梦</span>
+  <span><a href="#privacy">隐私政策</a> · <a href="#support">联系我们</a> · © 2026</span>
+</div></footer>
+
+<script>
+{
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('addr').textContent.trim();
+    try { await navigator.clipboard.writeText(text); btn.textContent = '已复制'; }
+    catch (e) { btn.textContent = '请长按邮箱复制'; }
+    setTimeout(() => { btn.textContent = '复制邮箱'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
